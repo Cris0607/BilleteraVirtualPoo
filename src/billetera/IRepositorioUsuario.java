@@ -4,13 +4,26 @@ import java.util.List;
 
 public interface IRepositorioUsuario {
 
+    // ===== Usuarios =====
     Usuario buscarPorAlias(String alias) throws UsuarioNoEncontradoException;
 
-    List<Usuario> cargarDesdeCSV(String rutaArchivo) throws ArchivoInvalidoException;
+    void agregarUsuario(Usuario usuario) throws AliasDuplicadoException;
 
-    String generarNuevoId();
-
-    void agregarUsuario(Usuario usuario);
+    String generarNuevoIdUsuario();
 
     List<Usuario> listarUsuarios();
+
+    // ===== Servicios =====
+    void agregarServicio(Servicio servicio);
+
+    Servicio buscarServicioPorId(String idServicio);
+
+    List<Servicio> listarServicios();
+
+    String generarNuevoIdServicio();
+
+    boolean existeServicioConNombre(String nombre);
+
+    // ===== Persistencia =====
+    void guardar();
 }

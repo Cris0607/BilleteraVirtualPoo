@@ -1,12 +1,15 @@
 package billetera;
 
-public class Usuario {
+import java.io.Serializable;
+
+public class Usuario implements Serializable {
+    private static final long serialVersionUID = 1L;
 
     private final String id;
     private final String nombre;
     private final String alias;
     private final String email;
-    private boolean activo; // true = activo; false = inactivo
+    private boolean activo;
     private final Billetera billetera;
 
     public Usuario(String id, String nombre, String alias, String email, boolean activo) {
@@ -16,10 +19,6 @@ public class Usuario {
         this.email = email;
         this.activo = activo;
         this.billetera = new Billetera();
-    }
-
-    public Usuario(String id, String nombre, String alias, String email) {
-        this(id, nombre, alias, email, true);
     }
 
     public String getId() { return id; }

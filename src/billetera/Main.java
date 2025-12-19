@@ -1,13 +1,12 @@
 package billetera;
 
-import javax.swing.*;
+import javax.swing.SwingUtilities;
 
 public class Main {
-
     public static void main(String[] args) {
-
         SwingUtilities.invokeLater(() -> {
-            new BilleteraUI().setVisible(true);
+            BilleteraUI ui = new BilleteraUI();
+            ui.setVisible(true);
         });
     }
 }

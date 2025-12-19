@@ -1,6 +1,9 @@
 package billetera;
 
-public abstract class Servicio {
+import java.io.Serializable;
+
+public abstract class Servicio implements Serializable {
+    private static final long serialVersionUID = 1L;
 
     private final String idServicio;
     private final String nombre;
@@ -13,12 +16,10 @@ public abstract class Servicio {
     public String getIdServicio() { return idServicio; }
     public String getNombre() { return nombre; }
 
-    // Ahora el monto NO depende de consumo, es costo fijo
     public abstract double calcularMontoPagar();
 
     @Override
     public String toString() {
-        // Así se verá en el combo: "1 - Agua"
         return idServicio + " - " + nombre;
     }
 }

@@ -1,9 +1,11 @@
 package billetera;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-public class Transaccion {
+public class Transaccion implements Serializable {
+    private static final long serialVersionUID = 1L;
 
     private final String tipo;
     private final double monto;
@@ -16,14 +18,12 @@ public class Transaccion {
     }
 
     public String getTipo() { return tipo; }
-
     public double getMonto() { return monto; }
-
     public LocalDateTime getFecha() { return fecha; }
 
     @Override
     public String toString() {
-        return tipo + " de $" + monto +
-                " | Fecha: " + fecha.format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"));
+        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+        return tipo + " de $" + monto + " | Fecha: " + fecha.format(fmt);
     }
 }

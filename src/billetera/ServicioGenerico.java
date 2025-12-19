@@ -1,6 +1,7 @@
 package billetera;
 
 public class ServicioGenerico extends Servicio {
+    private static final long serialVersionUID = 1L;
 
     private final double costoBase;
 
@@ -11,7 +12,6 @@ public class ServicioGenerico extends Servicio {
 
     @Override
     public double calcularMontoPagar() {
-        // Costo fijo
         return costoBase;
     }
 
